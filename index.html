@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flat-Pack Fun — IKEA Interactive Case Study & 3D Shark Tank Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="ikea-badge">FLAT-PACK LAB</div>
+        <div class="brand-titles">
+          <div class="title">IKEA Case Study: Making Furniture Exciting</div>
+          <div class="sub">3D Assembly Workshop • Behavioral Economics • Shark Tank Studio</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="grade-pills" role="group" aria-label="Grade Level">
+          <button class="grade-pill active" data-grade="4-5">Grades 4–5</button>
+          <button class="grade-pill" data-grade="6-7">Grades 6–7</button>
+          <button class="grade-pill" data-grade="8-9">Grades 8–9</button>
+        </div>
+
+        <div class="xp-pill" title="Earned by building 3D kits, testing hypotheses, and answering case challenges">
+          <span>★</span>
+          <span id="xp-score">0</span> XP
+        </div>
+
+        <button id="sound-toggle" class="icon-btn" title="Toggle tactile assembly sound effects">
+          🔊 Sound On
+        </button>
+
+        <button id="teacher-toggle" class="icon-btn" title="Show classroom lesson plan timings & teacher notes">
+          👩‍🏫 Teacher Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <div class="stage-nav-wrap">
+      <nav class="stage-nav" aria-label="Case Study Stages">
+        <button class="stage-tab active" data-stage="stage-1">
+          <span class="step-num">1</span> Story, 3D Unbox & Videos
+        </button>
+        <button class="stage-tab" data-stage="stage-2">
+          <span class="step-num">2</span> 3D Flat-Pack Workshop & Trucks
+        </button>
+        <button class="stage-tab" data-stage="stage-3">
+          <span class="step-num">3</span> IKEA Effect, 3D Showroom & SWOT
+        </button>
+        <button class="stage-tab" data-stage="stage-4">
+          <span class="step-num">4</span> Trivia & Case Challenge
+        </button>
+        <button class="stage-tab" data-stage="stage-5">
+          <span class="step-num">5</span> Shark Tank Pitch Studio
+        </button>
+      </nav>
+    </div>
+
+    <!-- Teacher Mode Drawer -->
+    <div id="teacher-drawer" class="teacher-drawer" hidden>
+      <div class="teacher-inner">
+        <div class="teacher-chip">
+          <strong>Lesson Plan (35–40 mins)</strong>
+          Groups of 4–5 students: CEO, CFO, CTO, Product Designer & CMO.
+        </div>
+        <div class="teacher-chip">
+          <strong>Step 1–2: Warm-Up & Video (18–22m)</strong>
+          Use Stage 1 videos & Hero 3D Unbox + Stage 2 Flat-Pack & Truck Sim.
+        </div>
+        <div class="teacher-chip">
+          <strong>Step 3: Pitch Session (15m)</strong>
+          Teams use Stage 5 to build their idea & deliver a 5-min pitch (built-in timer!).
+        </div>
+        <div class="teacher-chip">
+          <strong>Step 4: Share & Reflect (3–5m)</strong>
+          Wrap up with Stage 4 Challenge + Stage 5 Final Reflection questions.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== STAGE 1: STORY & RESOURCES ==================== -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="hero-grid">
+        <div class="card hero-card">
+          <div>
+            <div class="hero-tag">
+              <span class="allen-float">🔧</span> Case Study Mission • <span id="hero-grade-label">Grades 4–5</span>
+            </div>
+            <h1 class="hero-title">
+              What if buying furniture felt like an <span>adventure</span> instead of a chore?
+            </h1>
+            <p style="color: var(--ink-muted); margin: 0 0 10px;">
+              Founded in <strong>1943</strong> in Sweden by <strong>Ingvar Kamprad</strong>, IKEA turned heavy, expensive shopping into flat-pack fun, showrooms, meatballs, and the thrill of saying: <em>"I built this myself!"</em>
+            </p>
+            <div class="hook-box">
+              <strong>Class Hook:</strong> "Imagine a bookshelf arrives in a flat box, and you build it yourself. Would you pay <em>more</em> or <em>less</em> for it than a pre-built one? Researchers tested this — and the answer surprised everyone."
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; font-size: 0.85rem;">
+              <div style="background: #fff; border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px;">
+                <strong style="color: var(--ikea-blue);">Vision</strong><br/>
+                To create a better everyday life for the many people.
+              </div>
+              <div style="background: #fff; border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px;">
+                <strong style="color: var(--ikea-blue);">Mission</strong><br/>
+                Well-designed, functional home furnishing at prices almost everyone can afford.
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button id="hero-unbox-btn" class="btn-primary">
+              📦 Unbox & Build 1956 LÖVET Table
+            </button>
+            <button class="btn-yellow" data-goto="stage-2">
+              🛠️ Enter 3D Workshop →
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" style="min-height: 410px;">
+          <div class="canvas-hud-top">
+            <span class="hud-pill">Interactive 3D • Drag to Orbit</span>
+            <span id="hero-status-pill" class="hud-pill" style="background: var(--ikea-yellow);">Flat-Pack Box (Ready to Unbox)</span>
+          </div>
+          <div id="hero-canvas-host" style="width:100%; height:410px;"></div>
+          <div class="canvas-hud-bottom">
+            <span class="hud-pill">1956: Gillis Lundgren removes table legs to fit his car!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Did You Know Cards -->
+      <div class="section-head">
+        <div>
+          <h2>Did You Know? Three Sparks Behind IKEA</h2>
+          <p>Key breakthroughs from the case study documents</p>
+        </div>
+        <div id="glossary-chips" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+      <div id="did-you-know-grid" class="facts-grid"></div>
+
+      <!-- Interactive Milestone Timeline -->
+      <div class="card" style="margin-bottom: 28px;">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <div>
+            <h2>Milestone Timeline (1943 → 2020s)</h2>
+            <p>Click any milestone year to explore how IKEA evolved</p>
+          </div>
+        </div>
+        <div id="timeline-strip" class="timeline-strip"></div>
+        <div id="timeline-detail" class="timeline-detail"></div>
+      </div>
+
+      <!-- Videos & Internet Resources -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Watch & Explore: Internet Case Resources</h2>
+            <p>Embedded videos from the lesson plan plus verified reading & research archives</p>
+          </div>
+        </div>
+        <div id="videos-grid" class="videos-grid"></div>
+
+        <h3 style="margin-top: 26px; font-size: 1.15rem;">Curated Web References & Primary Sources</h3>
+        <div id="articles-grid" class="articles-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: 3D WORKSHOP & LOGISTICS ==================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="section-head">
+        <div>
+          <h2>3D Flat-Pack Assembly Workshop</h2>
+          <p>Follow the wordless IKEA picture manual and click to snap parts together in 3D!</p>
+        </div>
+      </div>
+
+      <div class="kit-selector" id="kit-selector"></div>
+
+      <div class="workshop-grid" style="margin-bottom: 28px;">
+        <div class="canvas-stage tall">
+          <div class="canvas-hud-top">
+            <span class="hud-pill" id="workshop-kit-badge">LÖVET 1956 Table</span>
+            <span class="hud-pill">💡 Tip: Drag to rotate 360° • Click parts or press Assemble!</span>
+          </div>
+          <div id="workshop-canvas-host" style="width:100%; height:470px;"></div>
+          <div class="canvas-hud-bottom">
+            <span class="hud-pill" id="workshop-progress-label">Step 0 of 3</span>
+            <button id="workshop-reset-btn" class="icon-btn">↺ Reset Flat-Pack</button>
+          </div>
+        </div>
+
+        <div class="manual-card">
+          <div class="manual-header">
+            <div>
+              <div class="mono" id="manual-art-code" style="font-size: 0.76rem; color: var(--ink-muted);">ART. 195.600.01</div>
+              <h3 id="manual-kit-name" style="font-size: 1.25rem;">LÖVET 1956 Table</h3>
+            </div>
+            <div class="manual-step-badge" id="manual-step-num">1</div>
+          </div>
+
+          <div class="manual-diagram" id="manual-svg-host"></div>
+
+          <h4 id="manual-step-title" style="font-size: 1.05rem; margin-bottom: 6px;">Step Title</h4>
+          <p id="manual-step-hint" style="font-size: 0.88rem; color: var(--ink-muted); margin: 0 0 12px;"></p>
+
+          <div class="progress-track">
+            <div id="manual-progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div style="display:flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+            <button id="workshop-prev-btn" class="btn-outline" style="flex:1; justify-content:center;">← Undo Step</button>
+            <button id="workshop-next-btn" class="btn-primary" style="flex:2; justify-content:center;">🔧 Assemble Next Step!</button>
+          </div>
+
+          <div id="workshop-complete-banner" style="display:none; margin-top:14px; background: var(--green-soft); border: 1.5px solid var(--green); border-radius: 12px; padding: 12px; font-size: 0.86rem;">
+            <strong style="color: var(--green);">🎉 Build Complete! +25 XP</strong><br/>
+            Feel that pride? Notice how completing the puzzle makes it feel more like <em>yours</em> — that's the <strong>IKEA Effect</strong>!
+          </div>
+        </div>
+      </div>
+
+      <!-- Truck Packing Logistics Lab -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>3D Logistics Lab: Why Flat-Pack Cuts Prices</h2>
+            <p>Pre-assembled furniture wastes money "shipping empty air." Drag the slider to pack both 3D cargo trucks!</p>
+          </div>
+          <div style="min-width: 260px;">
+            <label for="truck-count-slider" style="font-weight:700; font-size:0.88rem; display:flex; justify-content:space-between;">
+              <span>Items to Ship:</span>
+              <span id="truck-count-val" class="mono" style="color: var(--ikea-blue);">6 units</span>
+            </label>
+            <input id="truck-count-slider" type="range" min="1" max="24" value="6" style="width:100%; accent-color: var(--ikea-blue);" />
+          </div>
+        </div>
+
+        <div class="canvas-stage" style="min-height: 360px;">
+          <div class="canvas-hud-top">
+            <span class="hud-pill" style="background: #fef08a;">🚚 Left: Pre-Assembled (Max 4 fit inside!)</span>
+            <span class="hud-pill" style="background: #dbeafe;">📦 Right: IKEA Flat-Pack (Up to 24 fit cleanly!)</span>
+          </div>
+          <div id="truck-canvas-host" style="width:100%; height:360px;"></div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-tile">
+            <div class="val" id="metric-trucks-pre">2</div>
+            <div class="lbl">Pre-Built Trucks Needed</div>
+          </div>
+          <div class="metric-tile">
+            <div class="val" id="metric-trucks-flat" style="color: var(--green);">1</div>
+            <div class="lbl">Flat-Pack Trucks Needed</div>
+          </div>
+          <div class="metric-tile">
+            <div class="val" id="metric-space-saved">75%</div>
+            <div class="lbl">Cargo Space Saved</div>
+          </div>
+          <div class="metric-tile">
+            <div class="val" id="metric-unit-price">$42</div>
+            <div class="lbl">Est. Retail Price (vs $120)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: IKEA EFFECT, SHOWROOM & STRATEGY ==================== -->
+    <section id="stage-3" class="stage-panel">
+      <!-- IKEA Effect Experiment -->
+      <div class="hero-grid" style="margin-bottom: 24px;">
+        <div class="card">
+          <span class="tag-badge">Behavioral Economics Lab • 2011 Study</span>
+          <h2 style="margin-top: 10px;">Test the "IKEA Effect" Yourself</h2>
+          <p style="font-size: 0.9rem; color: var(--ink-muted);">
+            Norton, Mochon & Ariely gave Group A a pre-built storage box (valued at <strong>$10 / 100%</strong>) and asked Group B to assemble the same box themselves. How much would <em>you</em> pay for the furniture you just assembled in 3D?
+          </p>
+          <label for="bid-slider" style="font-weight: 700; display:flex; justify-content:space-between; margin-top: 14px;">
+            <span>Your Bid for Your Self-Built Item:</span>
+            <span id="bid-readout" class="mono" style="color: var(--ikea-blue);">$15.00 (150%)</span>
+          </label>
+          <input id="bid-slider" type="range" min="5" max="25" step="0.5" value="15" style="width:100%; accent-color: var(--ikea-blue); margin: 8px 0 14px;" />
+          <div id="bid-insight" class="hook-box" style="margin: 0;">
+            Builders in the real experiment bid <strong>63% more</strong> ($16.30 vs $10.00)! Effort only boosts love when you <strong>successfully complete</strong> the build.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 6px;">Perceived Value Comparison (100% Baseline vs. Builders)</h3>
+          <div class="effect-bars">
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 55%; background: #64748b;">100%</div>
+              <div style="font-size:0.78rem; font-weight:700; text-align:center;">Observer<br/><span style="font-weight:400;color:var(--ink-muted);">Pre-Built</span></div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 90%; background: var(--ikea-blue);">163%</div>
+              <div style="font-size:0.78rem; font-weight:700; text-align:center;">Study Builders<br/><span style="font-weight:400;color:var(--ink-muted);">+63% Value!</span></div>
+            </div>
+            <div class="bar-col">
+              <div id="user-bid-bar" class="bar-fill" style="height: 82%; background: #f59e0b; color:#18191b;">150%</div>
+              <div style="font-size:0.78rem; font-weight:700; text-align:center;">Your Bid<br/><span style="font-weight:400;color:var(--ink-muted);">Interactive</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Internet GLB 3D Showroom -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="section-head">
+          <div>
+            <h2>3D Showroom & IKEA Place AR Explorer (Live Internet GLB Models)</h2>
+            <p>Streamed directly from Khronos Group's open-source 3D repository — inspect Democratic Design scores & room themes</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="icon-btn showroom-theme-btn active" data-theme="nordic">🪵 Nordic Birch</button>
+            <button class="icon-btn showroom-theme-btn" data-theme="stockholm">🇸🇪 Stockholm Blue</button>
+            <button class="icon-btn showroom-theme-btn" data-theme="warm">🌿 Warm Terracotta</button>
+            <button id="showroom-spin-btn" class="icon-btn active">⟳ Auto-Spin</button>
+          </div>
+        </div>
+
+        <div class="workshop-grid">
+          <div class="canvas-stage" style="min-height: 390px;">
+            <div class="canvas-hud-top">
+              <span class="hud-pill" id="showroom-status-pill">Loading 3D GLB...</span>
+              <span class="hud-pill" id="showroom-price-pill" style="background: var(--ikea-yellow); font-size: 0.9rem;">$179</span>
+            </div>
+            <div id="showroom-canvas-host" style="width:100%; height:390px;"></div>
+            <div class="canvas-hud-bottom">
+              <span class="hud-pill" id="showroom-flatpack-pill">Detachable legs save 48% space</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom: 10px;">Select Showroom 3D Model</h3>
+            <div id="showroom-model-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;"></div>
+
+            <div style="background: var(--surface-alt); border-radius: 14px; padding: 14px;">
+              <strong style="font-size: 0.88rem; color: var(--ikea-blue);">Democratic Design Scorecard</strong>
+              <div id="democratic-scores" style="margin-top: 10px; display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Ingredients & 6 Psychology Factors -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="section-head">
+          <div>
+            <h2>How IKEA Makes Furniture Exciting (6 Ingredients)</h2>
+            <p>Hover or tap each ingredient card</p>
+          </div>
+        </div>
+        <div id="ingredients-grid" class="ingredients-grid"></div>
+
+        <h3 style="margin-top: 24px; margin-bottom: 12px;">6 Reasons People Enjoy Self-Assembly</h3>
+        <div id="psychology-grid" class="facts-grid" style="margin-bottom: 0;"></div>
+      </div>
+
+      <!-- SWOT & Business Model Canvas -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="section-head">
+          <div>
+            <h2>SWOT Analysis & Business Model Canvas</h2>
+            <p>Core strategy frameworks from the case study packet</p>
+          </div>
+        </div>
+        <div id="swot-grid" class="swot-grid" style="margin-bottom: 22px;"></div>
+        <h3 style="margin-bottom: 12px;">Business Model Canvas (9 Building Blocks)</h3>
+        <div id="bmc-grid" class="bmc-grid"></div>
+      </div>
+
+      <!-- Extracted Case Study Infographics Gallery -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Case Study Infographics Vault</h2>
+            <p>Visual decks extracted directly from the case study documents — click any slide to zoom</p>
+          </div>
+        </div>
+        <div id="infographics-grid" class="infographics-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: TRIVIA & CASE CHALLENGE ==================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="quiz-card card">
+        <div class="section-head">
+          <div>
+            <h2>Trivia Time & Interactive Case Challenge</h2>
+            <p>Tailored to <strong id="quiz-grade-label">Grades 4–5</strong> • Earn +15 XP for every correct answer!</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="hud-pill" style="background: #fff8d6;">🔥 Streak: <span id="quiz-streak">0</span></span>
+            <span class="hud-pill" id="quiz-counter">Question 1 / 8</span>
+          </div>
+        </div>
+
+        <div class="progress-track" style="margin-bottom: 18px;">
+          <div id="quiz-progress-fill" class="progress-fill" style="width: 12%;"></div>
+        </div>
+
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: SHARK TANK PITCH STUDIO ==================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="card" style="margin-bottom: 20px; background: linear-gradient(135deg, #ffffff 0%, #eef5ff 100%);">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <div>
+            <span class="tag-badge">Step 3 & 4 of Plan of Action</span>
+            <h2 style="margin-top: 6px;">Shark Tank Startup Pitch Studio</h2>
+            <p id="pitch-grade-prompt" style="max-width: 760px;"></p>
+          </div>
+          <div class="timer-box no-print">
+            <div>
+              <div style="font-size: 0.72rem; opacity: 0.8; text-transform: uppercase;">5-Min Pitch Timer</div>
+              <div class="timer-readout" id="pitch-timer-display">05:00</div>
+            </div>
+            <button id="timer-start-btn" class="btn-yellow" style="padding: 8px 14px;">▶ Start</button>
+            <button id="timer-reset-btn" class="icon-btn">↺</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <strong style="font-size: 0.86rem;">Choose a Focus Area for Your Team's Startup:</strong>
+          <div id="focus-areas-row" class="kit-selector" style="margin-top: 8px; margin-bottom: 0;"></div>
+        </div>
+      </div>
+
+      <!-- Role-Based Guiding Questions -->
+      <div class="card" style="margin-bottom: 20px;">
+        <h3 style="margin-bottom: 6px;">Team Roles & Guiding Questions</h3>
+        <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0 0 12px;">
+          Each student picks a leadership role (or shares CFO/CTO in a team of 4) and answers their role's questions below.
+        </p>
+        <div id="roles-tabs" class="roles-tabs"></div>
+        <div id="role-detail-box" style="background: var(--surface-alt); border-radius: 14px; padding: 16px;"></div>
+      </div>
+
+      <!-- Interactive Cost, Flat-Pack & Sustainability Simulator + Deliverables -->
+      <div class="workshop-grid" style="margin-bottom: 20px;">
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">1. Build Your Pitch Deliverables</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pitch-team-name">Startup / Product Name (Give it a Swedish Twist!)</label>
+              <input id="pitch-team-name" type="text" placeholder="e.g., KLIKK Desk, SPROUT Kid-Shelf, LOOP Lamp" />
+            </div>
+            <div class="field">
+              <label for="pitch-slogan">CMO Slogan & Adventure Hook</label>
+              <input id="pitch-slogan" type="text" placeholder="e.g., Snap it, style it, own it in 10 minutes!" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="pitch-summary">One-Page Idea Summary (What is it & how does it apply IKEA's model?)</label>
+            <textarea id="pitch-summary" placeholder="Describe your flat-pack product or experience, who it's for, and why customers will love building it..."></textarea>
+          </div>
+
+          <div class="form-grid" style="margin-top: 12px;">
+            <div class="field">
+              <label for="pitch-cx">Customer Experience & IKEA Effect Plan</label>
+              <textarea id="pitch-cx" placeholder="Picture instructions, AR preview, 10-min challenge, store experience..."></textarea>
+            </div>
+            <div class="field">
+              <label for="pitch-risk">Sustainability & Risk Plan</label>
+              <textarea id="pitch-risk" placeholder="Eco materials, repair/buy-back plan, and how you help people who dislike assembly..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">2. CFO & Product Designer Trade-Off Simulator</h3>
+          <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 0;">
+            Test how your design choices impact cost, flat-pack savings, and sustainability!
+          </p>
+
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="sim-material">Material Choice</label>
+            <select id="sim-material">
+              <option value="recycled">Recycled Honeycomb Board & Bamboo (Low Cost + Eco)</option>
+              <option value="birch">FSC Birch Plywood (Balanced Style & Strength)</option>
+              <option value="oak">Solid Oak Timber (Premium Cost, Heavy)</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="sim-flatpack">Flat-Pack Box Thickness: <span id="sim-flat-val" class="mono">85% Compact</span></label>
+            <input id="sim-flatpack" type="range" min="30" max="95" value="85" style="width:100%; accent-color: var(--ikea-blue);" />
+          </div>
+
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="sim-price">Target Retail Price ($): <span id="sim-price-val" class="mono">$45</span></label>
+            <input id="sim-price" type="range" min="15" max="150" value="45" style="width:100%; accent-color: var(--ikea-blue);" />
+          </div>
+
+          <div class="field" style="margin-bottom: 14px;">
+            <label for="sim-guide">Assembly Experience</label>
+            <select id="sim-guide">
+              <option value="ar">Picture Manual + 3D AR Guide + Optional Service</option>
+              <option value="pictures">Classic Wordless Picture Manual</option>
+              <option value="text">Dense Text-Only Manual (Risky!)</option>
+            </select>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-tile">
+              <div class="val" id="sim-democratic-score">92/100</div>
+              <div class="lbl">Democratic Design</div>
+            </div>
+            <div class="metric-tile">
+              <div class="val" id="sim-margin" style="color: var(--green);">+$19</div>
+              <div class="lbl">Est. Profit / Unit</div>
+            </div>
+          </div>
+
+          <div class="cta-row no-print" style="margin-top: 16px;">
+            <button id="export-pitch-btn" class="btn-primary" style="flex:1; justify-content:center;">📄 Preview & Print Pitch Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rubric & Final Reflection -->
+      <div class="hero-grid">
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Shark Tank Evaluation Rubric</h3>
+          <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 0;">Check off each criterion as your team prepares its pitch:</p>
+          <div id="rubric-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Final Reflection & Brainstorming</h3>
+          <div id="brainstorming-list" style="margin-bottom: 14px;"></div>
+          <div id="reflection-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Infographic / Pitch Lightbox Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="modal-title">Preview</h3>
+        <button id="modal-close" class="icon-btn">✕ Close</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
