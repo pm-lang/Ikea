@@ -214,6 +214,31 @@ document.getElementById("teacher-toggle").addEventListener("click", (e) => {
   document.getElementById("teacher-drawer").hidden = !state.teacherMode;
 });
 
+const fullscreenBtn = document.getElementById("fullscreen-toggle");
+function syncFullscreenButton() {
+  const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  fullscreenBtn.classList.toggle("active", isFull);
+  fullscreenBtn.textContent = isFull ? "🗗 Exit Fullscreen" : "⛶ Fullscreen";
+}
+
+fullscreenBtn.addEventListener("click", async () => {
+  try {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      const root = document.documentElement;
+      if (root.requestFullscreen) await root.requestFullscreen();
+      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  } catch {
+    showToast("Fullscreen mode is blocked by your browser or embed context.");
+  }
+});
+
+document.addEventListener("fullscreenchange", syncFullscreenButton);
+document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
 document.getElementById("hero-unbox-btn").addEventListener("click", () => {
   if (!heroScene) return;
   const built = heroScene.toggle();
